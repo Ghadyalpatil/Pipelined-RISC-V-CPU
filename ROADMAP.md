@@ -16,15 +16,15 @@ impressive — that's the point. One platform, many outputs.
 - [x] Register file (32×32, async read, sync write, x0 = 0)
 - [x] Control unit decode for R-type / LW / SW
 - [x] IF/ID, ID/EX, EX/MEM, MEM/WB pipeline registers in `rtl/riscv_top.v`
-- [ ] **Blocker:** port mismatches — `riscv_top` wires `control_unit` as `.instruction/.alu_op`
-      but the module declares `opcode/funct3/funct7/alu_control`; same for `alu`'s `.alu_op` vs `alu_control`
-- [ ] Empty placeholder files: `rtl/if_stage.v`, `rtl/id_stage.v`, `rtl/wb_stage.v`, `rtl/pipeline.v`, `tb/riscv_tb.v`
+- [x] Port mismatches between `riscv_top`, `control_unit` and `alu` fixed; ADD/SUB/AND/OR pass in `tb/riscv_tb.v`
+- [ ] Empty placeholder files: `rtl/if_stage.v`, `rtl/id_stage.v`, `rtl/wb_stage.v`, `rtl/pipeline.v`
 
 ## Rung 1 — a CPU that runs real programs (complete RV32I)
 
 The "it's a real processor now" milestone.
 
-- [ ] Fix the port mismatches; get `tb/top_tb.v` actually passing
+- [x] Fix the port mismatches
+- [ ] Get `tb/top_tb.v` actually passing (still a placeholder; `tb/riscv_tb.v` tests the pipeline)
 - [ ] Program counter + instruction memory (stop feeding `instruction` from the testbench)
 - [ ] Immediate generation (I/S/B/U/J formats)
 - [ ] Full base integer set: arithmetic, loads/stores, branches, jumps
